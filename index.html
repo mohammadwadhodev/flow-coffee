@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Specialty Coffee — Website</title>
+<link rel="icon" href="assets/mark-dark.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Caveat:wght@600;700&amp;family=Noto+Nastaliq+Urdu:wght@600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e6e0}
+a{color:#283423;text-decoration:none}a:hover{color:#576e4b}
+.serif{font-family:Nunito,system-ui,sans-serif;font-weight:700;letter-spacing:-.025em}.serif em,em.serif{font-style:normal}
+@keyframes up{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+@keyframes rvk{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes clip{from{clip-path:inset(14% 10% 14% 10% round 36px);scale:1.12}to{clip-path:inset(0 0 0 0 round 0);scale:1}}
+@keyframes wa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+.h1{animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@supports (animation-timeline: view()){.rv{animation:rvk linear both;animation-timeline:view();animation-range:entry 0% cover 26%}.rvi img{animation:clip linear both;animation-timeline:view();animation-range:entry 0% cover 40%}}
+.shine{position:relative;overflow:hidden}.shine::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}.shine:hover::after{transform:translateX(120%)}
+@media (max-width:1180px){.navlinks{display:none!important}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.lift{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.lift:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(30,38,26,.55)}
+.zoom img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.zoom:hover img{transform:scale(1.07)}
+.pill{transition:background .3s,color .3s,border-color .3s}
+.ul{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s}.ul:hover{background-size:100% 1px}
+button{font-family:inherit;cursor:pointer}input{font-family:inherit}
+.hide-sb{scrollbar-width:none}.hide-sb::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family:Nunito,system-ui,sans-serif;font-weight:400;color:#283423;background:#e9e6e0;min-height:100vh;position:relative">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:50;padding:16px 22px">
+<nav style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:nowrap;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(25,29,23,.42);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(245,240,230,.18);box-shadow:0 16px 40px -22px rgba(0,0,0,.6);color:#f1eee7">
+<a href="#top" style="display:flex;align-items:center;gap:12px;color:#f1eee7" aria-label="Flow home">
+<img src="assets/mark-light.png" alt="" style="height:30px;width:auto;display:block">
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-weight:400;letter-spacing:.42em;font-size:17px">FLOW</span><span style="font-size:8.5px;letter-spacing:.34em;opacity:.7;margin-top:5px">SPECIALTY COFFEE</span></span>
+</a>
+<div class="navlinks" style="flex:1 1 auto;display:flex;justify-content:center;gap:30px;flex-wrap:nowrap;white-space:nowrap;font-size:12.5px;font-weight:500;letter-spacing:.16em">
+<a class="ul" href="#signatures" style="color:#f1eee7">SIGNATURES</a><a class="ul" href="#menu" style="color:#f1eee7">MENU</a><a class="ul" href="#space" style="color:#f1eee7">THE SPACE</a><a class="ul" href="#events" style="color:#f1eee7">EVENTS</a><a class="ul" href="#branches" style="color:#f1eee7">BRANCHES</a>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<a href="admin.html" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(245,240,230,.35);background:rgba(255,255,255,.08);color:#f7f5f0;border-radius:999px;padding:12px 18px;font-size:12px;font-weight:600;letter-spacing:.16em;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>ADMIN</a>
+<button type="button" onClick="{{toggleCart}}" aria-label="Your order" style="position:relative;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,240,230,.3);background:rgba(255,255,255,.08);display:grid;place-items:center">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f1eee7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;background:#B7C9A3;color:#283423;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 4px">{{cartCount}}</span></sc-if>
+</button>
+<a href="#menu" class="shine" style="background:#ede9e2;color:#283423;border-radius:999px;padding:14px 22px;font-size:12px;font-weight:600;letter-spacing:.16em;white-space:nowrap">ORDER AHEAD</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position:relative;margin-top:-94px;min-height:960px;overflow:hidden;background:#1e271a;color:#f1eee7">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<div aria-hidden="true" style="position:absolute;inset:-80px;opacity:{{s.op}};transition:opacity 1.6s ease"><img src="{{s.src}}" alt="" style="width:100%;height:100%;object-fit:cover;filter:blur(46px) saturate(1.15);transform:scale(1.15)"></div>
+</sc-for>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,32,19,.92) 0%,rgba(23,32,19,.72) 48%,rgba(23,32,19,.35) 100%)"></div>
+<div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:180px 22px 80px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:50px;align-items:center">
+<div>
+<div class="h1" style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.34em;font-weight:500;color:#cfdcbc"><span style="width:44px;height:1px;background:#B7C9A3"></span>SPECIALTY COFFEE · ISLAMABAD</div>
+<h1 class="serif h1 d1" style="font-size:clamp(56px,6.6vw,102px);line-height:.98;margin:26px 0 0;font-weight:400;letter-spacing:-.025em">Where every<br>detail <em style="color:#cfdcbc">flows.</em></h1>
+<p class="h1 d2" style="font-size:18px;line-height:1.75;color:#e2e7df;max-width:480px;margin:24px 0 0;font-weight:300">Specialty coffee, matcha, brunch and desserts, made with obsessive care in four branches across Islamabad.</p>
+<div class="h1 d3" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+<a href="#menu" class="shine" style="background:#ede9e2;color:#283423;border-radius:999px;padding:19px 32px;font-size:12.5px;font-weight:600;letter-spacing:.18em">EXPLORE THE MENU</a>
+<a href="#branches" style="background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(245,240,230,.35);color:#f1eee7;border-radius:999px;padding:18px 28px;font-size:12.5px;font-weight:600;letter-spacing:.18em;display:flex;align-items:center;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>FIND A BRANCH</a>
+</div>
+<div class="h1 d4" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:40px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:10px;background:rgba(246,244,241,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(238,246,234,.22);border-radius:999px;padding:10px 16px 10px 10px;font-size:13px;color:#f6f4f1"><span style="width:28px;height:28px;border-radius:50%;background:rgba(238,181,173,.18);display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#cfdcbc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.i}}"/></svg></span>{{c.t}}</span></sc-for>
+</div>
+</div>
+<!-- product slider -->
+<div class="h1 d2" style="position:relative;justify-self:center;width:min(100%,470px)">
+<div style="background:rgba(246,244,241,.1);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(238,246,234,.28);border-radius:40px;padding:14px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)">
+<div style="position:relative;height:540px;border-radius:30px;overflow:hidden;background:#283423">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4"><img src="{{s.src}}" alt="{{s.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{s.pos}};opacity:{{s.op}};transform:scale({{s.sc}});transition:opacity 1.2s ease,transform 6s ease"></sc-for>
+<span style="position:absolute;top:16px;left:16px;background:rgba(246,244,241,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 13px;font-size:10px;font-weight:600;letter-spacing:.2em">{{slideTag}}</span>
+<div style="position:absolute;top:16px;right:16px;display:flex;gap:6px"><sc-for list="{{slides}}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{s.go}}" aria-label="Show {{s.name}}" style="border:0;padding:0;height:6px;border-radius:9px;width:{{s.dw}};background:{{s.dot}};transition:all .5s"></button></sc-for></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 12px 8px">
+<div><div class="serif" style="font-size:30px;line-height:1.05">{{slideName}}</div><div style="font-size:13.5px;color:#d2d9ce;margin-top:5px;font-weight:300">{{slideSub}}</div></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="font-size:16px;font-weight:500;white-space:nowrap">Rs {{slidePrice}}</span>
+<button type="button" onClick="{{addSlide}}" aria-label="Add to order" style="width:48px;height:48px;border-radius:50%;border:0;background:#ede9e2;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</div>
+</div>
+<div style="position:absolute;top:-40px;right:-40px;width:132px;height:132px;z-index:3">
+<div style="position:absolute;inset:0;animation:spin 24s linear infinite" aria-hidden="true"><svg viewBox="0 0 120 120" width="132" height="132"><defs><path id="flc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="59" fill="#283423" stroke="rgba(245,240,230,.3)"/><text font-family="Nunito" font-size="8.6" font-weight="500" letter-spacing="3.6" fill="#ede9e2"><textPath href="#flc">BREWED WITH INTENTION · SINCE 2022 · </textPath></text></svg></div>
+<img src="assets/mark-gold.png" alt="" aria-hidden="true" style="position:absolute;left:50%;top:50%;height:44px;transform:translate(-50%,-50%);animation:glow 3s ease-in-out infinite">
+</div>
+</div>
+</div>
+</section>
+
+<!-- FACT STRIP -->
+<div style="background:#f1efea;border-bottom:1px solid rgba(35,40,33,.08)">
+<div style="max-width:1280px;margin:0 auto;padding:30px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div class="rv" style="display:flex;gap:16px;align-items:center"><span class="serif" style="font-size:44px;line-height:1;color:#576e4b;min-width:56px">{{f.n}}</span><div><div style="font-size:11.5px;letter-spacing:.22em;font-weight:600">{{f.a}}</div><div style="font-size:14px;color:#606a5b;margin-top:3px;font-weight:300">{{f.b}}</div></div></div></sc-for>
+</div>
+</div>
+
+<!-- SIGNATURES -->
+<section id="signatures" style="max-width:1280px;margin:110px auto 0;padding:0 22px">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">THE SIGNATURES</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Cups worth <em style="color:#576e4b">crossing town for.</em></h2></div>
+<div style="display:flex;align-items:center;gap:12px">
+<span style="font-size:13px;font-weight:500;letter-spacing:.18em;color:#606a5b">{{sigCounter}}</span>
+<button type="button" onClick="{{sigPrev}}" aria-label="Previous" style="width:56px;height:56px;border-radius:50%;border:1px solid rgba(35,40,33,.2);background:transparent;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" onClick="{{sigNext}}" aria-label="Next" style="width:56px;height:56px;border-radius:50%;border:0;background:#283423;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ede9e2" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div style="overflow:hidden;margin-top:40px;padding:8px 0 36px">
+<div style="display:flex;gap:22px;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform:translateX({{sigX}})">
+<sc-for list="{{sigs}}" as="d" hint-placeholder-count="4">
+<article class="lift zoom rv" style="flex:0 0 296px;height:470px;border-radius:30px;overflow:hidden;position:relative;background:#c2d1bb">
+<img src="{{d.src}}" alt="{{d.name}}" style="width:100%;height:100%;object-fit:cover;object-position:{{d.pos}};display:block">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,22,15,0) 45%,rgba(17,22,15,.82))"></div>
+<span style="position:absolute;top:16px;left:16px;background:rgba(245,242,237,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(245,240,230,.35);color:#fff;border-radius:999px;padding:7px 13px;font-size:10px;font-weight:600;letter-spacing:.2em">{{d.tag}}</span>
+<div style="position:absolute;left:20px;right:20px;bottom:20px;color:#f1eee7">
+<h3 class="serif" style="font-size:31px;margin:0;line-height:1;font-weight:500">{{d.name}}</h3>
+<p style="margin:6px 0 0;font-size:13.5px;color:#d9d5cc;font-weight:300">{{d.sub}}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+<span style="font-size:15px;font-weight:500;letter-spacing:.04em">Rs {{d.price}}</span>
+<button type="button" onClick="{{d.add}}" aria-label="Add to order" style="width:44px;height:44px;border-radius:50%;border:0;background:#ede9e2;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div></div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div style="overflow:hidden;margin-top:40px;border-top:1px solid rgba(35,40,33,.12);border-bottom:1px solid rgba(35,40,33,.12);padding:22px 0">
+<div style="display:flex;width:max-content;animation:mq 46s linear infinite">
+<sc-for list="{{marquee}}" as="m" hint-placeholder-count="14"><span class="serif" style="font-size:36px;font-style:italic;padding:0 30px;white-space:nowrap;display:flex;align-items:center;gap:30px;color:#30372d">{{m}}<img src="assets/mark-dark.png" alt="" style="height:24px;opacity:.75"></span></sc-for>
+</div>
+</div>
+
+<!-- THE SPACE (dark, stacked cards) -->
+<section id="space" style="max-width:1280px;margin:80px auto 0;padding:0 22px">
+<div class="rv" style="background:#263121;color:#ede9e2;border-radius:44px;padding:76px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:60px;align-items:center;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(238,181,173,.22),rgba(238,181,173,0) 70%)"></div>
+<div style="position:relative">
+<div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#B7C9A3">THE SPACE</div>
+<h2 class="serif" style="font-size:clamp(40px,4.3vw,66px);line-height:1.02;margin:16px 0 0;font-weight:400">{{stTitle}}</h2>
+<p style="font-size:17px;line-height:1.75;color:#bac6b4;max-width:460px;margin:22px 0 0;min-height:90px;font-weight:300">{{stText}}</p>
+<div style="display:flex;align-items:center;gap:14px;margin-top:30px">
+<button type="button" onClick="{{stPrev}}" aria-label="Previous" style="width:56px;height:56px;border-radius:50%;border:1px solid rgba(245,240,230,.25);background:rgba(255,255,255,.05);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ede9e2" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" onClick="{{stNext}}" aria-label="Next" style="width:56px;height:56px;border-radius:50%;border:0;background:#ede9e2;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<span class="serif" style="font-size:44px;margin-left:10px">{{stNum}}</span><span style="font-size:14px;color:#8a9585">/ 05</span>
+</div>
+<div style="display:flex;gap:6px;margin-top:22px;max-width:300px"><sc-for list="{{stBars}}" as="b" hint-placeholder-count="5"><span style="flex:1;height:2px;border-radius:9px;background:{{b}};transition:background .4s"></span></sc-for></div>
+</div>
+<div style="position:relative;height:620px;max-width:520px;width:100%;justify-self:center">
+<sc-for list="{{stories}}" as="c" hint-placeholder-count="3">
+<div style="position:absolute;left:0;top:34px;width:calc(100% - 80px);height:560px;border-radius:34px;overflow:hidden;box-shadow:0 34px 70px -26px rgba(0,0,0,.8);border:1px solid rgba(245,240,230,.16);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s;transform:{{c.tf}};opacity:{{c.op}};z-index:{{c.z}}">
+<img src="{{c.src}}" alt="{{c.kicker}}" style="width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,14,0) 55%,rgba(15,18,14,.75))"></div>
+<span style="position:absolute;left:24px;bottom:24px;color:#fff;font-size:11px;letter-spacing:.26em;font-weight:600">{{c.kicker}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div class="rv" style="text-align:center"><div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">THE MENU</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Made slowly. <em style="color:#576e4b">Served beautifully.</em></h2></div>
+<div class="hide-sb" style="display:flex;gap:8px;overflow-x:auto;justify-content:safe center;margin-top:32px;padding:4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" class="pill" style="flex:0 0 auto;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};border-radius:999px;padding:13px 22px;font-size:12.5px;font-weight:600;letter-spacing:.14em">{{c.label}}</button></sc-for>
+</div>
+<div class="rv" style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:stretch">
+<div style="position:relative;border-radius:36px;overflow:hidden;min-height:560px;background:#c2d1bb">
+<sc-for list="{{catImgs}}" as="ci" hint-placeholder-count="5"><img src="{{ci.src}}" alt="{{ci.label}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ci.op}};transform:scale({{ci.sc}});transition:opacity .9s,transform 1.4s cubic-bezier(.2,.8,.2,1)"></sc-for>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,22,15,0) 55%,rgba(17,22,15,.75))"></div>
+<div style="position:absolute;left:28px;right:28px;bottom:28px;color:#f1eee7"><div style="font-size:11px;letter-spacing:.26em;font-weight:600;color:#cfdcbc">{{catKick}}</div><div class="serif" style="font-size:42px;line-height:1;margin-top:8px">{{catTitle}}</div></div>
+</div>
+<div style="background:#f4f2ee;border-radius:36px;padding:34px 38px 26px;border:1px solid rgba(35,40,33,.06)">
+<label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(35,40,33,.1);border-radius:999px;padding:0 18px;height:50px">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#606a5b" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden">Search the menu</span>
+<input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search… spanish latte, cheesecake" style="border:0;background:transparent;outline:none;font-size:15px;flex:1;color:#283423">
+</label>
+<div style="margin-top:14px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+<div style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(35,40,33,.08)">
+<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="serif" style="font-size:22px;font-weight:{{it.fw}}">{{it.name}}</span>
+<sc-if value="{{it.sig}}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:600;letter-spacing:.16em;background:#e2e9de;color:#485f3c;border-radius:999px;padding:3px 9px">SIGNATURE</span></sc-if></div>
+<sc-if value="{{it.hasD}}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#74806e;margin-top:2px;font-weight:300">{{it.d}}</div></sc-if></div>
+<span style="font-size:15px;font-weight:500;white-space:nowrap">Rs {{it.priceTxt}}</span>
+<button type="button" onClick="{{it.add}}" aria-label="Add to order" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(35,40,33,.2);background:transparent;display:grid;place-items:center;flex:0 0 auto"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p style="text-align:center;color:#606a5b;margin:20px 0">Nothing found. Try another word.</p></sc-if>
+</div>
+<p style="font-size:10.5px;letter-spacing:.24em;font-weight:600;color:#7c8876;margin:16px 0 0;text-align:center">PRICES IN PKR · SAMPLE PRICES FOR PREVIEW</p>
+</div>
+</div>
+</section>
+
+<!-- BRUNCH BANNER -->
+<section style="max-width:1280px;margin:110px auto 0;padding:0 22px">
+<div class="rvi" style="position:relative;border-radius:44px;overflow:hidden;min-height:600px;display:flex;align-items:stretch">
+<img src="assets/p18.jpg" alt="Flow brunch spread" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,22,15,.9) 0%,rgba(17,22,15,.6) 46%,rgba(17,22,15,.05) 100%)"></div>
+<div style="position:relative;z-index:1;width:100%;padding:64px 60px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:36px;color:#f1eee7">
+<div style="max-width:520px">
+<div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#cfdcbc">BREAKFAST · ALL DAY</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Brunch, <em style="color:#cfdcbc">the slow way.</em></h2>
+<p style="margin:20px 0 0;color:#d9d5cc;font-size:17px;line-height:1.7;font-weight:300">Steak croissants, honey-drizzled pancakes and French toast on our terracotta plates. Pair it with a Spanish latte and stay a while.</p>
+</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<sc-for list="{{brunch}}" as="b" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:center;background:rgba(245,242,237,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(245,240,230,.28);border-radius:24px;padding:10px 16px 10px 10px;min-width:250px">
+<img src="{{b.src}}" alt="{{b.name}}" style="width:62px;height:62px;border-radius:16px;object-fit:cover">
+<div style="flex:1"><div class="serif" style="font-size:21px;line-height:1.05">{{b.name}}</div><div style="font-size:13px;color:#d9d5cc;margin-top:3px">Rs {{b.price}}</div></div>
+<button type="button" onClick="{{b.add}}" aria-label="Add to order" style="width:38px;height:38px;border-radius:50%;border:0;background:#ede9e2;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#283423" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DESSERT COUNTER bento -->
+<section style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">THE DESSERT COUNTER</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Save room. <em style="color:#576e4b">Always.</em></h2></div>
+<p style="max-width:380px;color:#606a5b;line-height:1.7;margin:0;font-weight:300">Basque cheesecakes, berry compote poured at the table and a chocolate cake that disappears by evening.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:18px;margin-top:38px">
+<sc-for list="{{desserts}}" as="d" hint-placeholder-count="6">
+<article class="zoom rvi rv" style="position:relative;border-radius:28px;overflow:hidden;grid-column:{{d.col}};grid-row:{{d.row}};background:#c2d1bb">
+<img src="{{d.src}}" alt="{{d.name}}" style="width:100%;height:100%;object-fit:cover;object-position:{{d.pos}};display:block">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,22,15,0) 55%,rgba(17,22,15,.7))"></div>
+<div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;color:#f1eee7;gap:10px"><div class="serif" style="font-size:25px;line-height:1">{{d.name}}</div>
+<button type="button" onClick="{{d.add}}" style="border:0;background:rgba(245,242,237,.92);color:#283423;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:600;white-space:nowrap">Rs {{d.price}} +</button></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">EVENTS & COMMUNITY</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">More than <em style="color:#576e4b">a coffee shop.</em></h2></div>
+<p style="max-width:380px;color:#606a5b;line-height:1.7;margin:0;font-weight:300">Championship brews, creative workshops and evenings that bring Islamabad together.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:38px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="3">
+<article class="lift rv" style="background:#f4f2ee;border-radius:32px;overflow:hidden;border:1px solid rgba(35,40,33,.06);display:flex;flex-direction:column">
+<div class="zoom rvi" style="height:330px;overflow:hidden;position:relative"><img src="{{e.src}}" alt="{{e.title}}" style="width:100%;height:100%;object-fit:cover;object-position:{{e.pos}};display:block">
+<span style="position:absolute;top:16px;left:16px;background:#283423;color:#ede9e2;border-radius:999px;padding:7px 13px;font-size:10px;font-weight:600;letter-spacing:.2em">{{e.date}}</span></div>
+<div style="padding:22px 24px 24px">
+<div style="font-size:11px;letter-spacing:.24em;font-weight:600;color:#576e4b">{{e.kick}}</div>
+<h3 class="serif" style="font-size:30px;margin:8px 0 0;line-height:1.05;font-weight:500">{{e.title}}</h3>
+<p style="margin:10px 0 0;color:#606a5b;font-size:15px;line-height:1.6;font-weight:300">{{e.d}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="margin-top:20px;background:#283423;color:#ede9e2;border-radius:32px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<div style="display:flex;gap:18px;align-items:center"><img src="assets/mark-gold.png" alt="" style="height:46px"><div><div class="serif" style="font-size:32px;line-height:1">Host your event at Flow</div><div style="font-size:14px;color:#bac6b4;margin-top:6px;font-weight:300">Workshops, launches, birthdays and private tastings. Tell us the date and guests.</div></div></div>
+<a href="{{eventWa}}" target="_blank" rel="noopener" class="shine" style="background:#ede9e2;color:#283423;border-radius:999px;padding:9px 22px 9px 9px;font-size:12px;font-weight:600;letter-spacing:.16em;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#25d366"><img src="assets/whatsapp.png" alt="" style="width:100%;height:100%;display:block;transform:scale(1.12)"></span>ENQUIRE ON WHATSAPP</a>
+</div>
+</section>
+
+<!-- REWARDS -->
+<section style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:50px;align-items:center">
+<div>
+<div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">FLOW CIRCLE · REWARDS</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Your tenth cup <em style="color:#576e4b">is on us.</em></h2>
+<p style="font-size:17px;line-height:1.75;color:#50594b;max-width:470px;margin:22px 0 0;font-weight:300">Join with your phone number. Every cup at any branch earns a stamp, plus a birthday treat and first taste of new drinks.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+<button type="button" onClick="{{addStamp}}" style="border:0;background:#283423;color:#ede9e2;border-radius:999px;padding:17px 26px;font-size:12px;font-weight:600;letter-spacing:.16em">TRY IT · ADD A STAMP</button>
+<button type="button" onClick="{{resetStamps}}" style="border:1px solid rgba(35,40,33,.2);background:transparent;color:#283423;border-radius:999px;padding:16px 22px;font-size:12px;font-weight:600;letter-spacing:.16em">RESET</button>
+</div>
+</div>
+<div style="position:relative;justify-self:center;width:min(100%,520px)">
+<div aria-hidden="true" style="position:absolute;inset:-30px;border-radius:50px;overflow:hidden"><img src="assets/wide45.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:blur(2px) saturate(1.1)"></div>
+<div style="position:relative;margin:30px;background:rgba(27,32,25,.55);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(245,240,230,.3);border-radius:32px;padding:28px;color:#f1eee7;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:floaty 7s ease-in-out infinite">
+<div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/logo-light.png" alt="Flow" style="height:54px"><div style="text-align:right"><div style="font-size:10px;letter-spacing:.26em;opacity:.75">MEMBER</div><div class="serif" style="font-size:24px">Ayesha K.</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px">
+<sc-for list="{{stamps}}" as="s" hint-placeholder-count="10"><div style="position:relative;width:100%;aspect-ratio:1/1;box-sizing:border-box;overflow:hidden;border-radius:50%;border:1px solid {{s.bd}};background:{{s.bg}};display:grid;place-items:center;transition:background .4s,transform .4s;transform:scale({{s.sc}})"><sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"><img src="assets/mark-dark.png" alt="" style="position:absolute;inset:0;margin:auto;height:46%;width:auto;max-width:60%;object-fit:contain"></sc-if><sc-if value="{{s.gift}}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;letter-spacing:.14em;font-weight:600;color:#cfdcbc">FREE</span></sc-if></div></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:14px"><span style="font-weight:300">{{stampText}}</span><span style="font-weight:600;letter-spacing:.1em">{{stampCount}} / 10</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches" style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">FIND US</div>
+<h2 class="serif" style="font-size:clamp(42px,4.6vw,70px);line-height:1.02;margin:16px 0 0;font-weight:400">Four homes, <em style="color:#576e4b">one flow.</em></h2></div>
+<p style="max-width:380px;color:#606a5b;line-height:1.7;margin:0;font-weight:300">The same beans, the same care and the same warm light in four corners of Islamabad. Open daily, 8 AM till midnight.</p>
+</div>
+<div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px;margin-top:38px;align-items:center">
+<div style="justify-self:center;width:562px;max-width:100%;height:702px;overflow:hidden;border-radius:30px;box-shadow:0 40px 70px -40px rgba(30,40,28,.55)">
+<div style="width:1080px;height:1350px;transform:scale(.52);transform-origin:0 0">
+<div style="width:1080px;height:1350px;box-sizing:border-box;background:#e9e4da;position:relative;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#3E4A3C">
+
+<!-- MAP CARD -->
+<div style="position:absolute;left:44px;top:44px;width:992px;height:1262px;border-radius:56px;overflow:hidden;background:#F4F1E8;box-shadow:0 40px 80px -40px rgba(62,74,60,.45)">
+<svg viewBox="0 0 992 1262" width="992" height="1262" aria-hidden="true" style="position:absolute;inset:0">
+<path d="M0 0H992V250C880 300 760 230 640 280S420 330 300 280 90 300 0 260Z" fill="#cfdcbc"/>
+<path d="M0 0H992V170C860 220 760 150 630 200S420 240 300 200 90 220 0 180Z" fill="#B7C9A3"/>
+<path d="M720 760c80-30 190-10 272 40v230c-90 10-170-20-230-80-40-40-80-150-42-190z" fill="#dfe8d1"/>
+<path d="M60 980c90-40 180-20 240 40s40 150-40 190-200 20-240-40-50-150 40-190z" fill="#dfe8d1"/>
+<g stroke="#ffffff" stroke-linecap="round" fill="none">
+<path d="M-20 900L1010 420" stroke-width="34"/>
+<path d="M-20 560L1010 1080" stroke-width="22"/>
+<path d="M200 300L520 1280" stroke-width="18"/>
+<path d="M600 280L860 1280" stroke-width="16"/>
+<path d="M-20 700L1010 700" stroke-width="12"/>
+<path d="M-20 1000L1010 960" stroke-width="12"/>
+<path d="M380 300L300 1280" stroke-width="10"/>
+<path d="M780 300L700 1280" stroke-width="10"/>
+<path d="M-20 400L1010 520" stroke-width="10"/>
+</g>
+<g stroke="#e8e3d6" stroke-width="2" fill="none"><path d="M-20 900L1010 420"/><path d="M-20 560L1010 1080"/></g>
+</svg>
+<div style="position:absolute;left:600px;top:160px;font-size:18px;font-weight:800;letter-spacing:.28em;color:#5f7a5b">MARGALLA HILLS</div>
+<div style="position:absolute;left:120px;top:742px;transform:rotate(-25deg);font-size:19px;font-weight:800;letter-spacing:.2em;color:#9aa596">JINNAH AVENUE</div>
+<div style="position:absolute;left:150px;top:520px;font-size:22px;font-weight:700;color:#7c8876">F-6</div>
+<div style="position:absolute;left:520px;top:930px;font-size:22px;font-weight:700;color:#7c8876">Blue Area</div>
+
+<!-- search bar -->
+<div style="position:absolute;left:60px;right:60px;top:56px;height:84px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 14px 30px -18px rgba(62,74,60,.5);display:flex;align-items:center;gap:20px;padding:0 34px;box-sizing:border-box">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#5f7a5b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+<span style="flex:1;font-size:32px;font-weight:700">Islamabad, Pakistan</span>
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7c8876" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</div>
+
+<!-- title -->
+<div style="position:absolute;left:64px;top:206px;display:flex;align-items:center;gap:22px">
+<img src="assets/logo-dark.png" alt="Flow Specialty Coffee" style="height:118px;display:block">
+<div><div style="font-size:52px;font-weight:900;letter-spacing:-.02em;line-height:1">Flow Specialty Coffee</div><div style="font-size:22px;font-weight:700;color:#5f7a5b;margin-top:10px;letter-spacing:.06em">4 BRANCHES · ISLAMABAD</div></div>
+</div>
+
+<!-- pins -->
+<div style="position:absolute;left:150px;top:560px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Beverly Centre</div></div>
+
+<div style="position:absolute;left:440px;top:640px;display:flex;flex-direction:column;align-items:center">
+<div style="width:110px;height:110px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(183,201,163,.55),0 18px 30px -12px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:52px;transform:rotate(45deg)"></div>
+<div style="margin-top:18px;background:#3E4A3C;color:#FAF7F2;border-radius:16px;padding:10px 18px;font-size:24px;font-weight:800">New Blue Area</div></div>
+
+<div style="position:absolute;left:700px;top:770px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Diplomatic Enclave</div></div>
+
+<div style="position:absolute;left:300px;top:1010px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#B7C9A3;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-dark.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Branch 4 <span style="background:#B7C9A3;border-radius:99px;padding:2px 9px;font-size:14px">NEW</span></div></div>
+
+<!-- storefront photo -->
+<div style="position:absolute;right:46px;top:350px;width:270px;transform:rotate(4deg);background:#fff;padding:12px 12px 16px;border-radius:24px;box-shadow:0 26px 40px -20px rgba(62,74,60,.55)">
+<img src="assets/p12.jpg" alt="Flow storefront" style="width:100%;height:330px;object-fit:cover;border-radius:16px;display:block">
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;font-size:30px;text-align:center;margin-top:8px">see you here ♡</div>
+</div>
+
+<!-- cup photo -->
+<div style="position:absolute;left:46px;top:760px;width:250px;transform:rotate(-5deg);background:#fff;padding:12px 12px 16px;border-radius:24px;box-shadow:0 26px 40px -20px rgba(62,74,60,.55)">
+<img src="assets/p57.jpg" alt="Iced latte in a Flow cup" style="width:100%;height:280px;object-fit:cover;border-radius:16px;display:block">
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;font-size:28px;text-align:center;margin-top:8px">iced spanish latte</div>
+</div>
+
+<!-- handwritten notes -->
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;position:absolute;right:60px;top:935px;font-size:52px;transform:rotate(-6deg);text-align:right">Best coffee,<br>good vibes ♡</div>
+<div style="font-family:'Noto Nastaliq Urdu',serif;font-weight:600;color:#3E4A3C;direction:rtl;position:absolute;right:70px;top:1040px;font-size:32px;transform:rotate(-4deg)">کافی کے متوالوں کے لیے ♡</div>
+
+<!-- footer chip -->
+<div style="position:absolute;left:60px;right:60px;bottom:52px;height:84px;border-radius:999px;background:#5f7a5b;color:#FAF7F2;display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box;font-size:24px;font-weight:800">
+<span>@flowcoffeepk</span><span style="font-weight:600;opacity:.9">Open daily · 8 AM – 12 AM</span>
+</div>
+<div style="position:absolute;right:66px;bottom:156px;font-size:15px;color:#9aa596;font-weight:700">Map not to scale</div>
+</div>
+
+</div>
+</div>
+</div>
+<div>
+<div style="font-size:11.5px;letter-spacing:.32em;font-weight:600;color:#576e4b">PLAN YOUR VISIT</div>
+<h3 class="serif" style="font-size:44px;line-height:1.05;margin:14px 0 0">Find your nearest Flow</h3>
+<p style="color:#606a5b;line-height:1.7;margin:16px 0 0;font-weight:300;max-width:460px">Four branches across Islamabad, from Beverly Centre to the Diplomatic Enclave. Tap a branch to open it in Google Maps.</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:26px">
+<sc-for list="{{branches}}" as="b" hint-placeholder-count="4">
+<a href="{{b.map}}" target="_blank" rel="noopener" class="lift" style="display:flex;align-items:center;gap:16px;background:#fbf9f6;border:1px solid rgba(35,40,33,.08);border-radius:20px;padding:14px 18px;color:#30372d">
+<span style="width:44px;height:44px;border-radius:50%;background:#B7C9A3;display:grid;place-items:center;flex:0 0 auto"><img src="assets/mark-dark.png" alt="" style="height:22px"></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:700;font-size:17px">{{b.name}}</span><span style="display:block;font-size:13.5px;color:#606a5b;margin-top:2px">{{b.addr}}</span></span>
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#576e4b;white-space:nowrap">DIRECTIONS →</span>
+</a>
+</sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:#606a5b"><span style="background:#e2e9de;border-radius:999px;padding:9px 14px">Open daily · 8 AM – 12 AM</span><span style="background:#e2e9de;border-radius:999px;padding:9px 14px">Dine-in · pick-up · delivery</span></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:38px">
+<sc-for list="{{branches}}" as="b" hint-placeholder-count="4">
+<article class="lift rv" style="background:#f4f2ee;border-radius:30px;overflow:hidden;border:1px solid rgba(35,40,33,.06);display:flex;flex-direction:column">
+<div class="zoom" style="height:300px;overflow:hidden;position:relative"><img src="{{b.src}}" alt="{{b.name}}" style="width:100%;height:100%;object-fit:cover;object-position:{{b.pos}};display:block">
+<span style="position:absolute;top:14px;left:14px;background:{{b.tagBg}};color:{{b.tagFg}};border-radius:999px;padding:7px 13px;font-size:10px;font-weight:600;letter-spacing:.18em">{{b.tag}}</span></div>
+<div style="padding:20px 22px 22px;display:flex;flex-direction:column;flex:1">
+<div style="font-size:11px;letter-spacing:.24em;font-weight:600;color:#576e4b">FLOW {{b.no}}</div>
+<h3 class="serif" style="font-size:31px;margin:6px 0 0;line-height:1;font-weight:500">{{b.name}}</h3>
+<p style="margin:10px 0 0;font-size:14px;color:#50594b;line-height:1.5;font-weight:300">{{b.addr}}</p>
+<div style="display:flex;gap:8px;margin-top:auto;padding-top:18px;flex-wrap:wrap">
+<a href="{{b.map}}" target="_blank" rel="noopener" style="background:#283423;color:#ede9e2;border-radius:999px;padding:12px 16px;font-size:11px;font-weight:600;letter-spacing:.14em">DIRECTIONS</a>
+<button type="button" onClick="{{b.order}}" style="border:1px solid rgba(35,40,33,.2);background:transparent;color:#283423;border-radius:999px;padding:11px 16px;font-size:11px;font-weight:600;letter-spacing:.14em">ORDER HERE</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section style="max-width:1280px;margin:120px auto 0;padding:0 22px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><h2 class="serif" style="font-size:clamp(40px,4.4vw,64px);line-height:1;margin:0;font-weight:400">@flowcoffeepk</h2>
+<a href="https://www.instagram.com/flowcoffeepk/" target="_blank" rel="noopener" style="border:1px solid rgba(35,40,33,.2);border-radius:999px;padding:13px 20px;font-size:12px;font-weight:600;letter-spacing:.16em">FOLLOW ON INSTAGRAM</a></div>
+<div style="column-width:280px;column-gap:16px;margin-top:30px">
+<sc-for list="{{gallery}}" as="g" hint-placeholder-count="8"><div class="zoom rv" style="break-inside:avoid;margin-bottom:16px;border-radius:24px;overflow:hidden;background:#c2d1bb"><img src="{{g.src}}" alt="{{g.alt}}" style="width:100%;display:block;aspect-ratio:{{g.ar}};object-fit:cover"></div></sc-for>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="margin-top:110px;background:#1e271a;color:#e0dcd4">
+<div style="max-width:1280px;margin:0 auto;padding:70px 22px 150px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px">
+<div><img src="assets/logo-light.png" alt="Flow Specialty Coffee" style="height:110px"><p style="color:#97a490;font-size:14px;line-height:1.7;margin:20px 0 0;font-weight:300">Specialty coffee, brunch and desserts. Islamabad, since 2022.</p></div>
+<div><div style="font-size:11px;letter-spacing:.26em;font-weight:600;color:#B7C9A3">BRANCHES</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:15px;font-weight:300"><span>Beverly Centre, F-6</span><span>New Blue Area</span><span>Diplomatic Enclave</span><span>Branch 4 · new</span></div></div>
+<div><div style="font-size:11px;letter-spacing:.26em;font-weight:600;color:#B7C9A3">HOURS</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:15px;font-weight:300"><span>Every day</span><span>8:00 AM – 12:00 AM</span></div></div>
+<div><div style="font-size:11px;letter-spacing:.26em;font-weight:600;color:#B7C9A3">FOLLOW</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:15px;font-weight:300"><a href="https://www.instagram.com/flowcoffeepk/" target="_blank" rel="noopener" style="color:#e0dcd4">Instagram · @flowcoffeepk</a><a href="{{waHome}}" target="_blank" rel="noopener" style="color:#e0dcd4;display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#25d366"><img src="assets/whatsapp.png" alt="" style="width:100%;height:100%;display:block;transform:scale(1.12)"></span>WhatsApp orders</a><span>Foodpanda delivery</span></div></div>
+</div>
+</footer>
+
+<!-- CART -->
+<div style="position:sticky;bottom:16px;z-index:60;padding:0 22px;pointer-events:none">
+<sc-if value="{{noCart}}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:flex-end"><a href="{{waHome}}" target="_blank" rel="noopener" aria-label="Chat with Flow on WhatsApp" style="pointer-events:auto;width:64px;height:64px;border-radius:50%;overflow:hidden;display:block;background:#25d366;animation:wa 2s infinite;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)"><img src="assets/whatsapp.png" alt="" style="width:64px;height:64px;display:block;transform:scale(1.12)"></a></div></sc-if>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}">
+<div style="max-width:800px;margin:0 auto;pointer-events:auto;background:rgba(244,242,238,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(35,40,33,.12);border-radius:30px;box-shadow:0 30px 60px -20px rgba(30,38,26,.5);overflow:hidden">
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px 24px 6px;max-height:440px;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="serif" style="font-size:32px;margin:0;font-weight:500">Your order</h3><button type="button" onClick="{{clearCart}}" style="border:0;background:transparent;font-size:12px;font-weight:600;color:#9a3d1f;letter-spacing:.12em">CLEAR</button></div>
+<sc-for list="{{cartItems}}" as="ci" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(35,40,33,.08)">
+<span style="flex:1;font-weight:500">{{ci.name}}</span>
+<div style="display:flex;align-items:center;gap:6px;background:#e8e4dd;border-radius:999px;padding:3px">
+<button type="button" onClick="{{ci.dec}}" aria-label="Less" style="width:30px;height:30px;border:0;border-radius:50%;background:#fff;font-weight:600">−</button>
+<span style="min-width:18px;text-align:center;font-weight:600">{{ci.qty}}</span>
+<button type="button" onClick="{{ci.inc}}" aria-label="More" style="width:30px;height:30px;border:0;border-radius:50%;background:#fff;font-weight:600">+</button></div>
+<span style="font-size:15px;min-width:90px;text-align:right;font-weight:500">Rs {{ci.total}}</span>
+</div>
+</sc-for>
+<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+<sc-for list="{{modes}}" as="mo" hint-placeholder-count="3"><button type="button" onClick="{{mo.pick}}" class="pill" style="flex:1;min-width:120px;border:1px solid {{mo.bd}};background:{{mo.bg}};color:{{mo.fg}};border-radius:16px;padding:12px;font-size:13px;font-weight:600">{{mo.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px">
+<sc-for list="{{brSel}}" as="bs" hint-placeholder-count="4"><button type="button" onClick="{{bs.pick}}" class="pill" style="border:1px solid {{bs.bd}};background:{{bs.bg}};color:#283423;border-radius:14px;padding:10px;font-size:12px;font-weight:600">{{bs.label}}</button></sc-for>
+</div>
+<label style="display:block;margin-top:10px"><span style="font-size:12px;font-weight:600;color:#606a5b">{{fieldLabel}}</span>
+<input value="{{extra}}" onChange="{{onExtra}}" placeholder="{{fieldPh}}" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid rgba(35,40,33,.16);border-radius:14px;padding:13px 14px;font-size:14px;background:#fff;outline:none"></label>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;gap:14px;padding:14px 14px 14px 22px">
+<button type="button" onClick="{{toggleCart}}" style="border:0;background:transparent;display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:0">
+<span style="width:38px;height:38px;border-radius:50%;background:#576e4b;color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px">{{cartCount}}</span>
+<span><span style="display:block;font-size:12px;color:#606a5b;font-weight:500">{{cartHint}}</span><span class="serif" style="font-size:26px">Rs {{cartTotal}}</span></span></button>
+<a href="{{waLink}}" target="_blank" rel="noopener" class="shine" style="background:#283423;color:#ede9e2;border-radius:999px;padding:9px 20px 9px 9px;font-size:12px;font-weight:600;letter-spacing:.14em;display:flex;align-items:center;gap:10px;white-space:nowrap"><span style="width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#25d366"><img src="assets/whatsapp.png" alt="" style="width:100%;height:100%;display:block;transform:scale(1.12)"></span>SEND ON WHATSAPP</a>
+</div>
+</div>
+</sc-if>
+</div>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { slide:0, pour:0, sig:0, st:0, cat:'cf', q:'', cart:{}, cartOpen:false, mode:'pick', br:1, extra:'', stamps:6 }; }
+  componentDidMount(){ this._a = setInterval(() => this.setState({ slide: (this.state.slide + 1) % 4 }), 5000); }
+  componentWillUnmount(){ clearInterval(this._a); }
+  menu(){
+    const g = s => s.split(';').map(x => { const [n,p,f,d] = x.split('|'); return { n, p: +p, f: f || '', d: d || '' }; });
+    return [
+      { id:'cf', label:'COFFEE', kick:'ESPRESSO BAR', title:'Coffee, done properly', src:'assets/p57.jpg', items: g('Iced Spanish Latte|1045|s|Condensed milk, double shot, ice on the side for delivery;Saffron Latte|1100|s|Saffron, espresso, silky milk;Almond Mocha Latte|1100||Almond, dark chocolate, espresso;Flat White|900;Cappuccino|900;Café Latte|950;Iced Latte|950;Americano|750;Espresso|650') },
+      { id:'mt', label:'MATCHA & COOLERS', kick:'NO COFFEE NEEDED', title:'Green, bright, cold', src:'assets/p53.jpg', items: g('Pistachio Matcha|1250|s|Ceremonial matcha, pistachio rim;Iced Matcha Latte|1150;Hot Matcha Latte|1100;Berry Blast|945||Mixed berries over ice;Peach Iced Tea|850;Mint Mojito Cooler|945') },
+      { id:'bk', label:'BREAKFAST', kick:'SERVED ALL DAY', title:'Slow mornings', src:'assets/p17.jpg', items: g('Steak & Egg Croissant|1750|s|Seared steak, scrambled eggs, cherry tomato;Brioche French Toast|1450|s|Caramelised banana, cream, walnuts;Honey Pancakes|1350||Toasted meringue, warm honey;Lemon Curd Pancakes|1350;Flow Breakfast Plate|1650||Eggs, sausages, mushrooms, sourdough;Burrata & Toast|1700') },
+      { id:'sw', label:'SANDWICHES', kick:'LUNCH', title:'Toasted & stacked', src:'assets/p58.jpg', items: g('Chicken Club Toastie|1450|s|With creamy potato salad and greens;Spicy Chicken Sourdough|1400;Three Cheese Melt|1150;Smoked Turkey & Pesto|1450') },
+      { id:'ds', label:'DESSERTS', kick:'THE COUNTER', title:'Save room', src:'assets/p34.jpg', items: g('Chocolate Basque Cheesecake|1050|s|Berry coulis poured at the table;Blueberry Cheesecake|950;Classic Basque Cheesecake|950|s;Hazelnut Crunch Cake|950;Chocolate Fudge Cake|900;Tiramisu Cup|850;Tres Leches|850') } ];
+  }
+  add(name, price){ const c = { ...this.state.cart }; c[name] = { name, price, qty: (c[name] ? c[name].qty : 0) + 1 }; this.setState({ cart: c }); }
+  renderVals(){
+    const s = this.state;
+    const fmt = n => n.toLocaleString('en-US');
+    const slD = [
+      ['assets/p62.jpg','Iced Spanish Latte','Our most-loved cup',1045,'BEST SELLER','50% 40%'],
+      ['assets/p53.jpg','Pistachio Matcha','Ceremonial matcha, pistachio rim',1250,'SIGNATURE','50% 50%'],
+      ['assets/p29.jpg','Honey Pancakes','Toasted meringue, warm honey',1350,'BRUNCH','50% 50%'],
+      ['assets/p35.jpg','Chocolate Basque','Berry coulis poured at the table',1050,'DESSERT','50% 55%'] ];
+    const cs = slD[s.slide];
+    const slides = slD.map(([src,name,sub,price,tag,pos],i) => ({ src, name, pos, n: i + 1, op: i === s.slide ? 1 : 0, sc: i === s.slide ? 1 : 1.08, dw: i === s.slide ? '28px' : '7px', dot: i === s.slide ? '#ffffff' : 'rgba(255,255,255,.5)', go: () => this.setState({ slide: i }) }));
+    const pD = [['assets/p62.jpg','Iced Spanish Latte',1045],['assets/p53.jpg','Pistachio Matcha',1250],['assets/p64.jpg','Berry Blast',945]];
+    const sigD = [
+      ['assets/p62.jpg','Iced Spanish Latte',1045,'Our most-loved cup','BEST SELLER','50% 40%'],
+      ['assets/p53.jpg','Pistachio Matcha',1250,'Ceremonial matcha, pistachio rim','SIGNATURE','50% 50%'],
+      ['assets/p54.jpg','Hot Matcha Latte',1100,'Latte art, every time','HOT','50% 50%'],
+      ['assets/p32.jpg','Saffron Latte',1100,'Saffron, espresso, silky milk','NEW','55% 60%'],
+      ['assets/p64.jpg','Berry Blast',945,'Mixed berries over ice','NO COFFEE','50% 50%'],
+      ['assets/p59.jpg','Iced Latte',950,'Double shot, cold milk','CLASSIC','50% 50%'],
+      ['assets/p67.jpg','Peach Iced Tea',850,'Brewed fresh, lemon & mint','REFRESHING','50% 50%'],
+      ['assets/p49.jpg','Iced Matcha Latte',1150,'Bright, creamy, green','NO COFFEE','50% 40%'] ];
+    const maxSig = sigD.length - 4;
+    const sigs = sigD.map(([src,name,price,sub,tag,pos]) => ({ src, name, price: fmt(price), sub, tag, pos, add: () => this.add(name, price) }));
+    const stD = [
+      ['assets/p42.jpg','THE SIGN','A light you can find from the street.','Our glowing plaster sign is the first thing you see, and the warm light it gives sets the tone for everything inside.'],
+      ['assets/p45.jpg','THE ARCHES','Sculpted, soft, and calm.','Hand-finished plaster arches hold our beans, cups and brewing tools, lit from within like a gallery.'],
+      ['assets/p43.jpg','THE LOUNGE','Seats made for staying.','Bouclé benches, river stones and low warm light. Bring a book, bring a friend, stay for the second cup.'],
+      ['assets/p47.jpg','THE WINDOW','Green views, slow afternoons.','Floor-to-ceiling glass looks out over Islamabad’s trees, with a sculpted table built around a living plant.'],
+      ['assets/p10.jpg','THE COUNTER','Pastries, brewed to order.','A mirror-arched window frames our counter: espresso on one side, fresh bakes on the other.'] ];
+    const n = stD.length;
+    const stories = stD.map(([src,kicker], i) => { const k = (i - s.st + n) % n; const tf = k === 0 ? 'translate(0,0) rotate(0deg)' : k === 1 ? 'translate(36px,-18px) rotate(4deg) scale(.95)' : k === 2 ? 'translate(66px,-34px) rotate(8deg) scale(.9)' : 'translate(84px,-44px) rotate(10deg) scale(.86)'; return { src, kicker, tf, op: k > 2 ? 0 : 1, z: 10 - k }; });
+    const menu = this.menu();
+    const cur = menu.find(c => c.id === s.cat);
+    const cats = menu.map(c => { const on = c.id === s.cat && !s.q; return { label: c.label, bg: on ? '#283423' : 'transparent', fg: on ? '#ede9e2' : '#283423', bd: on ? '#283423' : 'rgba(35,40,33,.2)', pick: () => this.setState({ cat: c.id, q: '' }) }; });
+    const catImgs = menu.map(c => ({ src: c.src, label: c.title, op: c.id === s.cat ? 1 : 0, sc: c.id === s.cat ? 1 : 1.08 }));
+    const mapIt = it => ({ name: it.n, priceTxt: fmt(it.p), fw: it.f.includes('s') ? 600 : 500, sig: it.f.includes('s'), hasD: !!it.d, d: it.d, add: () => this.add(it.n, it.p) });
+    const q = s.q.trim().toLowerCase();
+    let items;
+    if (q) { items = []; menu.forEach(c => c.items.forEach(it => { if ((it.n + ' ' + it.d + ' ' + c.label).toLowerCase().includes(q)) items.push(mapIt(it)); })); }
+    else items = cur.items.map(mapIt);
+    const brD = [['assets/p29.jpg','Honey Pancakes',1350],['assets/p01.jpg','Steak & Egg Croissant',1750],['assets/p55.jpg','Lemon Curd Pancakes',1350]];
+    const dD = [
+      ['assets/p35.jpg','Chocolate Basque',1050,'1 / span 2','1 / span 2','50% 50%'],
+      ['assets/p36.jpg','Blueberry Cheesecake',950,'3 / span 1','1 / span 1','50% 60%'],
+      ['assets/p40.jpg','Classic Basque',950,'4 / span 1','1 / span 1','50% 50%'],
+      ['assets/p63.jpg','Hazelnut Crunch Cake',950,'3 / span 2','2 / span 1','50% 50%'],
+      ['assets/p50.jpg','Tiramisu Tart',850,'1 / span 2','3 / span 1','50% 55%'],
+      ['assets/p68.jpg','Tres Leches',850,'3 / span 2','3 / span 1','50% 60%'] ];
+    const desserts = dD.map(([src,name,price,col,row,pos]) => ({ src, name, price: fmt(price), col, row, pos, add: () => this.add(name, price) }));
+    const events = [
+      { src:'assets/p30.jpg', pos:'50% 30%', date:'SEP 2026', kick:'GOLD SPONSOR', title:'Pakistan AeroPress Championship', d:'Flow stood behind the country’s best brewers as Gold Sponsor of the national AeroPress Championship.' },
+      { src:'assets/p31.jpg', pos:'50% 40%', date:'AUG 2026', kick:'AT FLOW NEW BLUE AREA', title:'Championship Warm-Ups', d:'Brewers pulled up to our New Blue Area branch to sharpen their recipes before the big day.' },
+      { src:'assets/p16.jpg', pos:'50% 35%', date:'OCT 2026', kick:'WORKSHOP', title:'Bedazzle Workshop', d:'An afternoon of sparkle and creativity, with a kit, a canvas and a Flow food voucher for every guest.' } ];
+    const stamps = Array.from({ length: 10 }, (_, i) => { const on = i < s.stamps && i < 9; const gift = i === 9; const full = s.stamps >= 10 && gift; return { on, gift, bg: full ? '#B7C9A3' : on ? '#ede9e2' : 'rgba(255,255,255,.06)', bd: gift ? '#B7C9A3' : 'rgba(245,240,230,.35)', sc: on || full ? 1 : .94 }; });
+    const brInfo = [
+      { no:'01', name:'Beverly Centre', addr:'Shop 53, Beverly Centre, F-6/1, Blue Area', tag:'THE ORIGINAL', src:'assets/p12.jpg', pos:'50% 40%' },
+      { no:'02', name:'New Blue Area', addr:'Shop 1, Allegiance Tower, Plot 8, New Blue Area', tag:'EVENTS HOME', src:'assets/p48.jpg', pos:'50% 45%' },
+      { no:'03', name:'Diplomatic Enclave', addr:'Diplomatic Enclave, Islamabad', tag:'GARDEN SEATING', src:'assets/p11.jpg', pos:'50% 50%' },
+      { no:'04', name:'Branch 4', addr:'Address to be added', tag:'NEW · NOW OPEN', src:'assets/p46.jpg', pos:'50% 50%' } ];
+    const branches = brInfo.map((b,i) => ({ ...b, tagBg: i === 3 ? '#B7C9A3' : 'rgba(245,242,237,.92)', tagFg: '#283423', map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Flow Specialty Coffee ' + b.name + ' Islamabad'), order: () => this.setState({ br: i, cartOpen: true, cart: Object.keys(this.state.cart).length ? this.state.cart : { 'Iced Spanish Latte': { name:'Iced Spanish Latte', price:1045, qty:1 } } }) }));
+    const gallery = [['p25','3/4'],['p28','4/5'],['p33','3/4'],['p65','1/1'],['p21','3/4'],['p38','4/5'],['p09','3/4'],['p56','1/1']].map(([id,ar]) => ({ src:'assets/' + id + '.jpg', ar, alt:'Flow on Instagram' }));
+    const cartArr = Object.values(s.cart).filter(x => x.qty > 0);
+    const cartCount = cartArr.reduce((a,x) => a + x.qty, 0);
+    const total = cartArr.reduce((a,x) => a + x.qty * x.price, 0);
+    const modesD = [['pick','Pick-up'], ['del','Delivery'], ['dine','Dine-in']];
+    const modes = modesD.map(([id,label]) => { const on = s.mode === id; return { label, bg: on ? '#283423' : '#fff', fg: on ? '#ede9e2' : '#283423', bd: on ? '#283423' : 'rgba(35,40,33,.16)', pick: () => this.setState({ mode: id }) }; });
+    const brSel = brInfo.map((b,i) => { const on = s.br === i; return { label: 'Flow ' + b.no + ' · ' + b.name, bg: on ? '#e2e9de' : '#fff', bd: on ? '#576e4b' : 'rgba(35,40,33,.16)', pick: () => this.setState({ br: i }) }; });
+    const fieldLabel = s.mode === 'del' ? 'Delivery address' : s.mode === 'dine' ? 'Number of guests' : 'Pick-up time';
+    const fieldPh = s.mode === 'del' ? 'House, street, sector' : s.mode === 'dine' ? 'e.g. 2 people' : 'e.g. 9:15 AM';
+    const lines = cartArr.map(x => `${x.qty}× ${x.name} — Rs ${fmt(x.qty*x.price)}`).join('\n');
+    const msg = 'Hi Flow! I would like to order:\n' + lines + `\n\nTotal: Rs ${fmt(total)}\nType: ` + modesD.find(m => m[0] === s.mode)[1] + `\nBranch: Flow ${brInfo[s.br].no} · ${brInfo[s.br].name}` + (s.extra ? `\n${fieldLabel}: ${s.extra}` : '');
+    return {
+      chips: [{ t:'Open today · 8 AM – 12 AM', i:'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z' }, { t:'4 branches in Islamabad', i:'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z' }, { t:'Order ahead on WhatsApp', i:'M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z' }],
+      slides, slideName: cs[1], slideSub: cs[2], slidePrice: fmt(cs[3]), slideTag: cs[4], addSlide: () => this.add(cs[1], cs[3]),
+      facts: [{ n:'04', a:'BRANCHES', b:'Across Islamabad' }, { n:'’22', a:'SINCE', b:'Beverly Centre, F-6' }, { n:'16h', a:'OPEN DAILY', b:'8 AM till midnight' }, { n:'01', a:'MISSION', b:'Every detail, in flow' }],
+      sigs, sigX: `-${s.sig * 318}px`, sigCounter: `${String(s.sig + 1).padStart(2,'0')} / ${String(maxSig + 1).padStart(2,'0')}`,
+      sigPrev: () => this.setState({ sig: Math.max(0, s.sig - 1) }), sigNext: () => this.setState({ sig: s.sig >= maxSig ? 0 : s.sig + 1 }),
+      stories, stTitle: stD[s.st][2], stText: stD[s.st][3], stNum: '0' + (s.st + 1), stBars: stD.map((_,i) => i === s.st ? '#B7C9A3' : 'rgba(245,240,230,.2)'),
+      stPrev: () => this.setState({ st: (s.st - 1 + n) % n }), stNext: () => this.setState({ st: (s.st + 1) % n }),
+      cats, catImgs, catKick: q ? 'SEARCH' : cur.kick, catTitle: q ? 'Results' : cur.title, items, q: s.q, onQ: e => this.setState({ q: e.target.value }), noResults: !!q && items.length === 0,
+      brunch: brD.map(([src,name,price]) => ({ src, name, price: fmt(price), add: () => this.add(name, price) })),
+      desserts, events, eventWa: 'https://wa.me/923000000000?text=' + encodeURIComponent('Hi Flow! I would like to host an event. Date: , Guests: , Branch: '),
+      stamps, stampCount: Math.min(10, s.stamps), stampText: s.stamps >= 10 ? 'Your free cup is ready.' : `${9 - Math.min(9, s.stamps)} more cups to your free one`,
+      addStamp: () => this.setState({ stamps: Math.min(10, s.stamps + 1) }), resetStamps: () => this.setState({ stamps: 0 }),
+      branches, gallery,
+      marquee: ['Iced Spanish Latte','Pistachio Matcha','Basque Cheesecake','Saffron Latte','Brunch all day','Berry Blast','Steak Croissant','Iced Spanish Latte','Pistachio Matcha','Basque Cheesecake','Saffron Latte','Brunch all day','Berry Blast','Steak Croissant'],
+      waHome: 'https://wa.me/923000000000?text=' + encodeURIComponent('Hi Flow! '), noCart: cartCount === 0,
+      hasCart: cartCount > 0, cartCount, cartTotal: fmt(total), cartOpen: s.cartOpen, cartHint: s.cartOpen ? `${cartCount} items` : 'Tap to view your order',
+      toggleCart: () => this.setState({ cartOpen: !s.cartOpen }), clearCart: () => this.setState({ cart: {}, cartOpen: false }),
+      cartItems: cartArr.map(x => ({ name: x.name, qty: x.qty, total: fmt(x.qty * x.price), inc: () => this.add(x.name, x.price),
+        dec: () => { const c = { ...s.cart }; c[x.name] = { ...x, qty: x.qty - 1 }; if (c[x.name].qty <= 0) delete c[x.name]; this.setState({ cart: c }); } })),
+      modes, brSel, fieldLabel, fieldPh, extra: s.extra, onExtra: e => this.setState({ extra: e.target.value }),
+      waLink: 'https://wa.me/923000000000?text=' + encodeURIComponent(msg)
+    };
+  }
+}
+DC.mount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

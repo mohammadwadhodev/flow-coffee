@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Specialty Coffee — Admin Panel</title>
+<link rel="icon" href="assets/mark-dark.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f4f1}
+a{color:#3E4A3C}
+.serif{font-family:Nunito,system-ui,sans-serif;font-weight:700;letter-spacing:-.025em}.serif em,em.serif{font-style:normal}
+.num{font-family:Nunito,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#7c8582}
+@keyframes up{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+button{font-family:inherit;cursor:pointer}input{font-family:inherit}
+.nav-b{transition:background .2s,color .2s}.nav-b:hover{background:rgba(255,255,255,.07)}
+.card-in{animation:cin .45s cubic-bezier(.2,.8,.2,1)}@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,181,173,.8)}100%{box-shadow:0 0 0 9px rgba(238,181,173,0)}}
+@keyframes toast{0%{opacity:0;transform:translateY(-12px)}10%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+.sw{transition:background .25s}.sw span{transition:transform .25s}
+.glass{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #eae7e0;box-shadow:0 1px 2px rgba(35,44,30,.04),0 22px 40px -30px rgba(35,44,30,.4);animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family:Nunito,system-ui,sans-serif;color:#3E4A3C;background:radial-gradient(900px 600px at 85% 10%,#dfe9d3,rgba(223,233,211,0) 60%),radial-gradient(700px 500px at 10% 90%,#e9efe0,rgba(233,239,224,0) 60%),#FAF7F2;min-height:100vh;display:flex;flex-wrap:wrap;position:relative;overflow:hidden">
+
+<!-- TOAST -->
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:20;animation:toast 4s ease forwards">
+<div style="display:flex;align-items:center;gap:12px;background:#5f7a5b;color:#FAF7F2;border-radius:999px;padding:12px 20px 12px 14px;box-shadow:0 20px 40px -16px rgba(35,44,30,.6)"><span style="width:32px;height:32px;border-radius:50%;background:#B7C9A3;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E4A3C" stroke-width="2.2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><span style="font-weight:700;font-size:14px">{{toastText}}</span></div>
+</div>
+</sc-if>
+
+<!-- SIDEBAR -->
+<aside style="position:relative;z-index:1;flex:1 1 250px;max-width:100%;background:#5f7a5b;color:#FAF7F2;padding:24px 16px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;min-height:100vh">
+<div style="display:flex;align-items:center;gap:10px;padding:0 6px">
+<img src="assets/mark-light.png" alt="" style="height:34px">
+<div><div style="font-size:18px;letter-spacing:.42em;line-height:1">FLOW</div><div style="font-size:10px;letter-spacing:.2em;color:#dfe6d8;margin-top:3px;font-weight:700">ADMIN PANEL</div></div>
+</div>
+<div style="background:rgba(255,255,255,.12);border-radius:18px;padding:4px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:10px;letter-spacing:.2em;color:#dfe6d8;font-weight:800;padding:8px 10px 4px">BRANCH</span>
+<sc-for list="{{brs}}" as="b" hint-placeholder-count="5"><button type="button" onClick="{{b.pick}}" style="border:0;text-align:left;border-radius:12px;padding:9px 10px;font-size:13px;font-weight:700;background:{{b.bg}};color:{{b.fg}};display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:{{b.dot}}"></span>{{b.label}}</span><sc-if value="{{b.isNew}}" hint-placeholder-val="{{ false }}"><span style="font-size:9px;letter-spacing:.14em;background:#B7C9A3;color:#2a3527;border-radius:99px;padding:2px 7px;font-weight:800">NEW</span></sc-if></button></sc-for>
+</div>
+<nav style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="5">
+<button type="button" onClick="{{v.pick}}" class="nav-b" style="border:0;text-align:left;border-radius:14px;padding:12px;font-size:14px;font-weight:700;background:{{v.bg}};color:{{v.fg}};display:flex;align-items:center;gap:12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.icon}}"/></svg>
+<span style="flex:1">{{v.label}}</span>
+<sc-if value="{{v.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background:#B7C9A3;color:#2a3527;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px">{{v.badge}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+<div style="margin-top:auto;background:rgba(255,255,255,.12);border-radius:18px;padding:16px">
+<div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px"><span style="width:9px;height:9px;border-radius:50%;background:#FAF7F2;animation:pulse 1.6s infinite"></span>{{openCount}} of 4 branches open</div>
+<div style="font-size:12px;color:#dfe6d8;margin-top:6px;line-height:1.5">Website, menu and WhatsApp orders synced live</div>
+</div>
+</aside>
+
+<!-- CONTENT -->
+<main style="position:relative;z-index:1;flex:999 1 560px;min-width:0;padding:28px 32px 40px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+<div><div style="font-size:13px;color:#6e756a;font-weight:700">Good morning, Flow team · {{brName}}</div>
+<h1 class="serif" style="font-size:44px;margin:6px 0 0;line-height:1.05;font-weight:500">{{viewTitle}}</h1></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<a href="index.html" class="glass" style="color:#3E4A3C;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px">← View website</a>
+<span class="glass" style="color:#525b4e;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:800">Demo data</span>
+<button type="button" onClick="{{newOrder}}" style="border:0;background:#5f7a5b;color:#FAF7F2;border-radius:99px;padding:13px 20px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Simulate new order</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="glass" style="border-radius:24px;padding:20px 22px">
+<div class="lbl">{{k.l}}</div>
+<div class="num" style="font-size:34px;line-height:1;margin-top:14px">{{k.v}}</div>
+<div style="margin-top:10px;font-size:12px;font-weight:800;color:#4f7a3a">{{k.d}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px">
+<div class="glass" style="border-radius:24px;padding:22px 24px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="serif" style="font-size:25px;margin:0">Sales by hour</h2><span style="font-size:12px;color:#6e756a;font-weight:800">PKR</span></div>
+<div style="display:flex;align-items:flex-end;gap:7px;height:190px;margin-top:18px;border-bottom:1px solid rgba(35,44,30,.12)">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="16"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><span style="font-size:10px;font-weight:800;color:#6e756a">{{h.v}}</span><div style="width:100%;border-radius:8px 8px 3px 3px;background:{{h.c}};height:{{h.hp}};transition:height .6s"></div></div></sc-for>
+</div>
+<div style="display:flex;gap:7px;margin-top:6px"><sc-for list="{{hours}}" as="h" hint-placeholder-count="16"><span style="flex:1;text-align:center;font-size:10px;color:#6e756a;font-weight:700">{{h.l}}</span></sc-for></div>
+</div>
+<div class="glass" style="border-radius:24px;padding:22px 24px">
+<h2 class="serif" style="font-size:25px;margin:0">Best sellers today</h2>
+<div style="display:flex;flex-direction:column;gap:13px;margin-top:16px">
+<sc-for list="{{top}}" as="p" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px"><img src="{{p.bg}}" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover;flex:0 0 auto"><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800"><span>{{p.n}}</span><span>{{p.q}}×</span></div><div style="height:6px;border-radius:9px;background:#edeae4;margin-top:7px;overflow:hidden"><div style="height:100%;border-radius:9px;background:#5f7a5b;width:{{p.w}}"></div></div></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px">
+<div style="background:#5f7a5b;color:#FAF7F2;border-radius:24px;padding:22px 24px">
+<h2 class="serif" style="font-size:25px;margin:0">Branch comparison</h2>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
+<sc-for list="{{cmp}}" as="c" hint-placeholder-count="4"><div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>{{c.n}}</span><span>Rs {{c.v}}</span></div><div style="height:9px;border-radius:9px;background:rgba(255,255,255,.2);margin-top:8px"><div style="height:100%;width:{{c.w}};border-radius:9px;background:{{c.c}}"></div></div></div></sc-for>
+</div>
+<p style="font-size:13px;color:#dfe6d8;margin:16px 0 0;line-height:1.5">The new branch opened recently and is already growing week by week.</p>
+</div>
+<div class="glass" style="border-radius:24px;padding:22px 24px">
+<h2 class="serif" style="font-size:25px;margin:0">Order channels</h2>
+<div style="display:flex;height:14px;border-radius:9px;overflow:hidden;margin-top:20px"><div style="width:38%;background:#5f7a5b"></div><div style="width:34%;background:#B7C9A3"></div><div style="width:28%;background:#dfe6d8"></div></div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;font-size:13px;font-weight:700">
+<div style="display:flex;justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#5f7a5b"></span>Walk-in & dine-in</span><span>38%</span></div>
+<div style="display:flex;justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#B7C9A3"></span>Website → WhatsApp (pick-up)</span><span>34%</span></div>
+<div style="display:flex;justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:3px;background:#dfe6d8"></span>Website → WhatsApp (delivery)</span><span>28%</span></div>
+</div>
+<p style="font-size:12px;color:#6e756a;margin:14px 0 0;line-height:1.5">Direct website orders have no app commission.</p>
+</div>
+<div class="glass" style="border-radius:24px;padding:22px 24px">
+<h2 class="serif" style="font-size:25px;margin:0">Beans stock</h2>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+<sc-for list="{{stockMini}}" as="b" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700"><span>{{b.n}}</span><span style="background:{{b.bg}};color:{{b.fg}};border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800">{{b.q}} bags</span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ORDERS -->
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px;align-items:start">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="4">
+<div style="background:rgba(255,255,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px"><span style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px"><span style="width:10px;height:10px;border-radius:50%;background:{{col.dot}}"></span>{{col.label}}</span><span style="background:#ffffff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800">{{col.count}}</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{col.items}}" as="o" hint-placeholder-count="2">
+<div class="card-in" style="background:rgba(255,255,255,.85);border-radius:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.8)">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800">#{{o.id}} · {{o.name}}</span><span style="font-size:12px;color:#6e756a;font-weight:700">{{o.ago}}</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span style="font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:{{o.typeBg}};color:{{o.typeFg}}">{{o.type}}</span><span style="font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#f0ede8;color:#485f3c">{{o.br}}</span><span style="font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:#f0ede8;color:#525b4e">{{o.when}}</span></div>
+<p style="font-size:13px;color:#384233;margin:10px 0 0;line-height:1.5">{{o.items}}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span class="num" style="font-size:18px">Rs {{o.total}}</span>
+<sc-if value="{{o.canMove}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{o.move}}" style="border:0;background:#5f7a5b;color:#FAF7F2;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:800">{{o.next}} →</button></sc-if></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- MENU EDITOR -->
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px">
+<label class="glass" style="display:flex;align-items:center;gap:8px;border-radius:99px;padding:0 16px;height:46px;flex:1 1 260px;max-width:360px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6e756a" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Search item</span><input value="{{mq}}" onChange="{{onMq}}" placeholder="Search item…" style="border:0;background:transparent;outline:none;font-size:14px;flex:1"></label>
+<sc-for list="{{mcats}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" style="border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};border-radius:99px;padding:11px 16px;font-size:13px;font-weight:800">{{c.label}}</button></sc-for>
+</div>
+<div class="glass" style="border-radius:24px;margin-top:14px;overflow-x:auto">
+<div style="min-width:760px">
+<div style="display:grid;grid-template-columns:2.4fr 1.2fr 1.5fr .9fr .9fr;gap:12px;padding:16px 22px;font-size:11px;letter-spacing:.16em;font-weight:800;color:#6e756a;border-bottom:1px solid rgba(35,44,30,.08)"><span>ITEM</span><span>CATEGORY</span><span>PRICE (PKR)</span><span>SOLD OUT</span><span>VISIBLE</span></div>
+<sc-for list="{{mitems}}" as="m" hint-placeholder-count="8">
+<div style="display:grid;grid-template-columns:2.4fr 1.2fr 1.5fr .9fr .9fr;gap:12px;padding:12px 22px;align-items:center;border-bottom:1px solid rgba(35,44,30,.06);opacity:{{m.op}}">
+<div style="display:flex;align-items:center;gap:12px"><img src="{{m.bg}}" alt="" style="width:48px;height:48px;border-radius:14px;object-fit:cover;flex:0 0 auto"><div><div style="font-weight:800">{{m.n}}</div><sc-if value="{{m.out}}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#9a3d1f">SOLD OUT TODAY</span></sc-if></div></div>
+<span style="font-size:13px;color:#525b4e;font-weight:700">{{m.c}}</span>
+<div style="display:flex;align-items:center;gap:6px"><button type="button" onClick="{{m.dec}}" aria-label="Lower price" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(35,44,30,.14);background:#fff;font-weight:800">−</button><span class="num" style="font-size:17px;min-width:70px;text-align:center">{{m.p}}</span><button type="button" onClick="{{m.inc}}" aria-label="Raise price" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(35,44,30,.14);background:#fff;font-weight:800">+</button></div>
+<button type="button" onClick="{{m.tOut}}" aria-label="Sold out" class="sw" style="width:50px;height:28px;border-radius:99px;border:0;background:{{m.outBg}};padding:3px;display:flex"><span style="width:22px;height:22px;border-radius:50%;background:#fff;transform:{{m.outX}}"></span></button>
+<button type="button" onClick="{{m.tVis}}" aria-label="Visible" class="sw" style="width:50px;height:28px;border-radius:99px;border:0;background:{{m.visBg}};padding:3px;display:flex"><span style="width:22px;height:22px;border-radius:50%;background:#fff;transform:{{m.visX}}"></span></button>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="font-size:13px;color:#6e756a;margin:12px 4px 0">Change a price once and it updates on the website for all four branches instantly.</p>
+</sc-if>
+
+<!-- BEANS -->
+<sc-if value="{{isBeans}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px">
+<sc-for list="{{stock}}" as="b" hint-placeholder-count="3">
+<div class="glass" style="border-radius:24px;padding:22px 24px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:.16em;font-weight:800;color:#5f7a5b">{{b.roast}}</span><span style="background:{{b.bg}};color:{{b.fg}};border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800">{{b.status}}</span></div>
+<h3 class="serif" style="font-size:24px;margin:10px 0 0">{{b.n}}</h3>
+<div style="display:flex;align-items:center;gap:10px;margin-top:16px"><button type="button" onClick="{{b.dec}}" aria-label="Remove bag" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(35,44,30,.14);background:#fff;font-weight:800">−</button><span class="num" style="font-size:34px;min-width:60px;text-align:center">{{b.q}}</span><button type="button" onClick="{{b.inc}}" aria-label="Add bag" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(35,44,30,.14);background:#fff;font-weight:800">+</button><span style="font-size:13px;color:#6e756a;font-weight:700">bags in stock</span></div>
+<div style="height:8px;border-radius:9px;background:#edeae4;margin-top:16px;overflow:hidden"><div style="height:100%;border-radius:9px;background:{{b.bar}};width:{{b.w}};transition:width .4s"></div></div>
+<p style="font-size:12px;color:#6e756a;margin:12px 0 0">Online: hides automatically when stock reaches 0.</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- BRANCHES -->
+<sc-if value="{{isBranches}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px">
+<sc-for list="{{brCards}}" as="b" hint-placeholder-count="4">
+<div class="glass" style="border-radius:24px;padding:22px 24px;opacity:{{b.op}};transition:opacity .3s">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:.18em;font-weight:800;color:#5f7a5b">FLOW {{b.no}}</span>
+<button type="button" onClick="{{b.toggle}}" aria-label="Open or closed" class="sw" style="width:54px;height:30px;border-radius:99px;border:0;background:{{b.swBg}};padding:3px;display:flex"><span style="width:24px;height:24px;border-radius:50%;background:#fff;transform:{{b.swX}}"></span></button></div>
+<h3 class="serif" style="font-size:24px;margin:10px 0 0">{{b.n}}</h3>
+<p style="font-size:13px;color:#525b4e;margin:6px 0 0">{{b.addr}}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span style="background:{{b.stBg}};color:{{b.stFg}};border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800">{{b.st}}</span><span style="background:#f0ede8;color:#485f3c;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800">08:00 – 24:00</span><span style="background:#f0ede8;color:#485f3c;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800">{{b.orders}} orders today</span></div>
+<p style="font-size:12px;color:#6e756a;margin:14px 0 0;line-height:1.5">Turn a branch off and the website stops taking orders for it.</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</main>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p){ super(p);
+    this.state = { view:'dash', br:0, mcat:'all', mq:'', nextId:2219, toast:0, toastText:'',
+      open:[true,true,true,true], stock:[24,9,3],
+      orders:[
+        { id:2218, name:'Hamza', st:0, type:'pick', br:2, items:'2× Iced Spanish Latte, 1× Basque Cheesecake', total:3040, ago:1, when:'Pick-up 9:20' },
+        { id:2217, name:'Ayesha', st:0, type:'del', br:2, items:'1× Pistachio Matcha, 1× Steak & Egg Croissant', total:3000, ago:3, when:'F-7/2' },
+        { id:2216, name:'Bilal', st:1, type:'pick', br:1, items:'1× Saffron Latte, 1× Honey Pancakes', total:2450, ago:7, when:'Pick-up 9:10' },
+        { id:2215, name:'Sara', st:1, type:'dine', br:4, items:'2× Flat White, 1× Brioche French Toast', total:3250, ago:9, when:'2 guests' },
+        { id:2214, name:'Usman', st:2, type:'del', br:3, items:'2× Chocolate Basque Cheesecake, 1× Berry Blast', total:3045, ago:15, when:'Diplomatic Enclave' },
+        { id:2213, name:'Mahnoor', st:3, type:'pick', br:1, items:'3× Iced Latte', total:2850, ago:28, when:'Picked up' } ],
+      items:[
+        ['Iced Spanish Latte','esp',1045,'assets/p62.jpg'],['Saffron Latte','esp',1100,'assets/p32.jpg'],['Iced Latte','esp',950,'assets/p59.jpg'],['Pistachio Matcha','ice',1250,'assets/p53.jpg'],
+        ['Hot Matcha Latte','ice',1100,'assets/p54.jpg'],['Berry Blast','ice',945,'assets/p64.jpg'],['Peach Iced Tea','ice',850,'assets/p67.jpg'],['Steak & Egg Croissant','man',1750,'assets/p01.jpg'],
+        ['Honey Pancakes','man',1350,'assets/p29.jpg'],['Chicken Club Toastie','food',1450,'assets/p58.jpg'],['Chocolate Basque Cheesecake','des',1050,'assets/p35.jpg'],['Blueberry Cheesecake','des',950,'assets/p36.jpg'] ].map(([n,c,p,bg],i) => ({ n, c, p, bg, vis: true, out: i === 3 })) };
+  }
+  renderVals(){
+    const s = this.state;
+    const fmt = n => n.toLocaleString('en-US');
+    const B = ['', 'Beverly Centre', 'New Blue Area', 'Diplomatic Enclave', 'Branch 4'];
+    const icons = { dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z', orders:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', menu:'M4 6h16M4 12h16M4 18h10', beans:'M12 3c4 2 6 6 6 9s-2 7-6 9c-4-2-6-6-6-9s2-7 6-9zM12 5c-2 4-2 10 0 14', branches:'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z' };
+    const titles = { dash:'Overview', orders:'Orders', menu:'Menu & prices', beans:'Beans stock', branches:'Branches' };
+    const newCount = s.orders.filter(o => o.st === 0 && (s.br === 0 || o.br === s.br)).length;
+    const views = Object.keys(titles).map(v => ({ label: titles[v], icon: icons[v], bg: s.view === v ? '#FAF7F2' : 'transparent', fg: s.view === v ? '#3E4A3C' : '#FAF7F2', hasBadge: v === 'orders' && newCount > 0, badge: newCount, pick: () => this.setState({ view: v }) }));
+    const brs = [0,1,2,3,4].map(id => ({ label: id === 0 ? 'All branches' : B[id], isNew: id === 4, dot: id === 0 ? '#FAF7F2' : (s.open[id-1] ? '#B7C9A3' : '#3E4A3C'), bg: s.br === id ? 'rgba(255,255,255,.18)' : 'transparent', fg: '#FAF7F2', pick: () => this.setState({ br: id }) }));
+    const share = [1, .34, .30, .21, .15];
+    const f = share[s.br];
+    const kpis = [
+      { l:'Sales today', v:'Rs ' + fmt(Math.round(486500 * f / 100) * 100), d:'↑ 11% vs last Friday' },
+      { l:'Orders', v: String(Math.round(412 * f)), d:'↑ 7% vs last Friday' },
+      { l:'Avg. ticket', v:'Rs 1,180', d:'↑ 3% vs last Friday' },
+      { l:'Website orders', v: String(Math.round(126 * f)), d:'↑ 19% this week' } ];
+    const hv = [14,38,52,44,30,26,34,40,36,28,30,42,48,40,30,18];
+    const mx = Math.max(...hv);
+    const hours = hv.map((v,i) => ({ l: ((8 + i) % 24) + 'h', v: Math.round(v * f) + 'k', hp: Math.round(v / mx * 100 * .82) + '%', c: v === mx ? '#5f7a5b' : '#B7C9A3' }));
+    const top = [['Iced Spanish Latte',96,'assets/p62.jpg'],['Pistachio Matcha',61,'assets/p53.jpg'],['Steak & Egg Croissant',48,'assets/p01.jpg'],['Chocolate Basque',37,'assets/p35.jpg'],['Saffron Latte',22,'assets/p32.jpg']].map(([n,q,bg]) => ({ n, q: Math.max(1, Math.round(q * (s.br === 0 ? 1 : f * 3))), bg, w: Math.round(q / 96 * 100) + '%' }));
+    const cmpV = [165400, 145900, 102200, 72900];
+    const cmp = cmpV.map((v,i) => ({ n: B[i+1] + (i === 3 ? ' · new' : ''), v: fmt(v), w: Math.round(v / cmpV[0] * 100) + '%', c: ['#FAF7F2','#B7C9A3','#dfe6d8','#3E4A3C'][i] }));
+    const beansN = ['Flow House Blend','Ethiopia Yirgacheffe','Colombia Huila'];
+    const roasts = ['MEDIUM-DARK','LIGHT','MEDIUM'];
+    const lvl = q => q === 0 ? ['Out of stock','#f3d9cf','#9a3d1f','#c0603a'] : q < 6 ? ['Low stock','#f6e6c4','#7a5410','#d9a441'] : ['In stock','#dfead6','#3f6a2a','#5f7a5b'];
+    const stockMini = s.stock.map((q,i) => ({ n: beansN[i], q, bg: lvl(q)[1], fg: lvl(q)[2] }));
+    const stock = s.stock.map((q,i) => { const L = lvl(q); return { n: beansN[i], roast: roasts[i], q, status: L[0], bg: L[1], fg: L[2], bar: L[3], w: Math.min(100, Math.round(q / 30 * 100)) + '%',
+      dec: () => this.setState({ stock: this.state.stock.map((x,j) => j === i ? Math.max(0, x - 1) : x) }), inc: () => this.setState({ stock: this.state.stock.map((x,j) => j === i ? x + 1 : x) }) }; });
+    const typeMap = { del:['Delivery','#e3ead8','#3f5a2e'], dine:['Dine-in','#f1ebde','#485f3c'], pick:['Pick-up','#e2e6f0','#33415e'] };
+    const colsD = [['New','#d96d5f','Accept'],['Brewing','#d9a441','Ready'],['Ready','#7aa060','Done'],['Done','#b2aea6','']];
+    const cols = colsD.map(([label,dot,next], ci) => { const its = s.orders.filter(o => o.st === ci && (s.br === 0 || o.br === s.br)); return { label, dot, count: its.length, items: its.map(o => ({ id: o.id, name: o.name, ago: o.ago === 0 ? 'now' : o.ago + ' min', type: typeMap[o.type][0], typeBg: typeMap[o.type][1], typeFg: typeMap[o.type][2], br: B[o.br], when: o.when, items: o.items, total: fmt(o.total), canMove: ci < 3, next, move: () => this.setState({ orders: this.state.orders.map(x => x.id === o.id ? { ...x, st: x.st + 1 } : x) }) })) }; });
+    const catN = { all:'All', esp:'Coffee', ice:'Matcha & coolers', man:'Breakfast', food:'Sandwiches', des:'Desserts' };
+    const mcats = Object.keys(catN).map(k => { const on = s.mcat === k; return { label: catN[k], bg: on ? '#5f7a5b' : 'rgba(255,255,255,.6)', fg: on ? '#FAF7F2' : '#3E4A3C', bd: on ? '#5f7a5b' : 'rgba(255,255,255,.75)', pick: () => this.setState({ mcat: k }) }; });
+    const upd = (i, patch) => this.setState({ items: this.state.items.map((x,j) => j === i ? { ...x, ...patch } : x) });
+    const q = s.mq.trim().toLowerCase();
+    const mitems = s.items.map((m,i) => ({ m, i })).filter(({ m }) => (s.mcat === 'all' || m.c === s.mcat) && (!q || m.n.toLowerCase().includes(q))).map(({ m, i }) => ({
+      n: m.n, bg: m.bg, c: catN[m.c], p: fmt(m.p), out: m.out, op: m.vis ? 1 : .45,
+      dec: () => upd(i, { p: Math.max(0, m.p - 50) }), inc: () => upd(i, { p: m.p + 50 }),
+      tOut: () => upd(i, { out: !m.out }), outBg: m.out ? '#c0603a' : '#e1ded7', outX: m.out ? 'translateX(22px)' : 'translateX(0)',
+      tVis: () => upd(i, { vis: !m.vis }), visBg: m.vis ? '#5f7a5b' : '#e1ded7', visX: m.vis ? 'translateX(22px)' : 'translateX(0)' }));
+    const addrs = ['Shop 53, Beverly Centre, F-6/1','Allegiance Tower, New Blue Area','Diplomatic Enclave','Address to be confirmed'];
+    const nos = ['01','02','03','04'];
+    const ordersToday = [140, 124, 87, 61];
+    const brCards = [0,1,2,3].map(i => { const on = s.open[i]; return { no: nos[i], n: B[i+1], addr: addrs[i], op: on ? 1 : .6, st: on ? 'Open · taking orders' : 'Closed online', stBg: on ? '#dfead6' : '#f0ede8', stFg: on ? '#3f6a2a' : '#6e756a', orders: ordersToday[i], swBg: on ? '#5f7a5b' : '#e1ded7', swX: on ? 'translateX(24px)' : 'translateX(0)', toggle: () => this.setState({ open: this.state.open.map((v,j) => j === i ? !v : v) }) }; });
+    const samples = [['Zainab','1× Iced Spanish Latte, 1× Classic Basque Cheesecake',1995,'pick'],['Ali','2× Cappuccino, 1× Chicken Club Toastie',3250,'del'],['Fatima','1× Hot Matcha Latte, 1× Tres Leches',1950,'dine'],['Omar','1× Pistachio Matcha, 1× Honey Pancakes',2600,'pick']];
+    return {
+      views, brs, brName: s.br === 0 ? 'All 4 branches' : B[s.br], viewTitle: titles[s.view],
+      isDash: s.view === 'dash', isOrders: s.view === 'orders', isMenu: s.view === 'menu', isBeans: s.view === 'beans', isBranches: s.view === 'branches',
+      kpis, hours, top, cmp, stockMini, stock, cols, mcats, mitems, mq: s.mq, onMq: e => this.setState({ mq: e.target.value }), brCards,
+      openCount: s.open.filter(Boolean).length,
+      showToast: s.toast > 0, toastText: s.toastText,
+      newOrder: () => { const k = s.nextId % 4; const smp = samples[k]; const br = s.br === 0 ? (k % 4) + 1 : s.br;
+        const when = smp[3] === 'pick' ? 'Pick-up in 15 min' : smp[3] === 'del' ? 'G-9/4' : '1 guest';
+        this.setState({ view: 'orders', nextId: s.nextId + 1, toast: s.toast + 1, toastText: `New order #${s.nextId} · ${smp[0]} · ${B[br]}`,
+          orders: [{ id: s.nextId, name: smp[0], st: 0, type: smp[3], br, items: smp[1], total: smp[2], ago: 0, when }].concat(s.orders) });
+        clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: 0 }), 4000); }
+    };
+  }
+}
+DC.mount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

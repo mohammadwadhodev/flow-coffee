@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow — Find us map post</title>
+<link rel="icon" href="assets/mark-dark.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Caveat:wght@600;700&amp;family=Noto+Nastaliq+Urdu:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width:1080px;height:1350px;box-sizing:border-box;background:#e9e4da;position:relative;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#3E4A3C">
+
+<!-- MAP CARD -->
+<div style="position:absolute;left:44px;top:44px;width:992px;height:1262px;border-radius:56px;overflow:hidden;background:#F4F1E8;box-shadow:0 40px 80px -40px rgba(62,74,60,.45)">
+<svg viewBox="0 0 992 1262" width="992" height="1262" aria-hidden="true" style="position:absolute;inset:0">
+<path d="M0 0H992V250C880 300 760 230 640 280S420 330 300 280 90 300 0 260Z" fill="#cfdcbc"/>
+<path d="M0 0H992V170C860 220 760 150 630 200S420 240 300 200 90 220 0 180Z" fill="#B7C9A3"/>
+<path d="M720 760c80-30 190-10 272 40v230c-90 10-170-20-230-80-40-40-80-150-42-190z" fill="#dfe8d1"/>
+<path d="M60 980c90-40 180-20 240 40s40 150-40 190-200 20-240-40-50-150 40-190z" fill="#dfe8d1"/>
+<g stroke="#ffffff" stroke-linecap="round" fill="none">
+<path d="M-20 900L1010 420" stroke-width="34"/>
+<path d="M-20 560L1010 1080" stroke-width="22"/>
+<path d="M200 300L520 1280" stroke-width="18"/>
+<path d="M600 280L860 1280" stroke-width="16"/>
+<path d="M-20 700L1010 700" stroke-width="12"/>
+<path d="M-20 1000L1010 960" stroke-width="12"/>
+<path d="M380 300L300 1280" stroke-width="10"/>
+<path d="M780 300L700 1280" stroke-width="10"/>
+<path d="M-20 400L1010 520" stroke-width="10"/>
+</g>
+<g stroke="#e8e3d6" stroke-width="2" fill="none"><path d="M-20 900L1010 420"/><path d="M-20 560L1010 1080"/></g>
+</svg>
+<div style="position:absolute;left:600px;top:160px;font-size:18px;font-weight:800;letter-spacing:.28em;color:#5f7a5b">MARGALLA HILLS</div>
+<div style="position:absolute;left:120px;top:742px;transform:rotate(-25deg);font-size:19px;font-weight:800;letter-spacing:.2em;color:#9aa596">JINNAH AVENUE</div>
+<div style="position:absolute;left:150px;top:520px;font-size:22px;font-weight:700;color:#7c8876">F-6</div>
+<div style="position:absolute;left:520px;top:930px;font-size:22px;font-weight:700;color:#7c8876">Blue Area</div>
+
+<!-- search bar -->
+<div style="position:absolute;left:60px;right:60px;top:56px;height:84px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 14px 30px -18px rgba(62,74,60,.5);display:flex;align-items:center;gap:20px;padding:0 34px;box-sizing:border-box">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#5f7a5b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+<span style="flex:1;font-size:32px;font-weight:700">Islamabad, Pakistan</span>
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7c8876" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</div>
+
+<!-- title -->
+<div style="position:absolute;left:64px;top:206px;display:flex;align-items:center;gap:22px">
+<img src="assets/logo-dark.png" alt="Flow Specialty Coffee" style="height:118px;display:block">
+<div><div style="font-size:52px;font-weight:900;letter-spacing:-.02em;line-height:1">Flow Specialty Coffee</div><div style="font-size:22px;font-weight:700;color:#5f7a5b;margin-top:10px;letter-spacing:.06em">4 BRANCHES · ISLAMABAD</div></div>
+</div>
+
+<!-- pins -->
+<div style="position:absolute;left:150px;top:560px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Beverly Centre</div></div>
+
+<div style="position:absolute;left:440px;top:640px;display:flex;flex-direction:column;align-items:center">
+<div style="width:110px;height:110px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(183,201,163,.55),0 18px 30px -12px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:52px;transform:rotate(45deg)"></div>
+<div style="margin-top:18px;background:#3E4A3C;color:#FAF7F2;border-radius:16px;padding:10px 18px;font-size:24px;font-weight:800">New Blue Area</div></div>
+
+<div style="position:absolute;left:700px;top:770px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5f7a5b;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-light.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Diplomatic Enclave</div></div>
+
+<div style="position:absolute;left:300px;top:1010px;display:flex;flex-direction:column;align-items:center">
+<div style="width:74px;height:74px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#B7C9A3;display:grid;place-items:center;box-shadow:0 12px 20px -10px rgba(62,74,60,.6)"><img src="assets/mark-dark.png" alt="" style="height:34px;transform:rotate(45deg)"></div>
+<div style="margin-top:10px;background:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:0 8px 16px -10px rgba(62,74,60,.5)">Branch 4 <span style="background:#B7C9A3;border-radius:99px;padding:2px 9px;font-size:14px">NEW</span></div></div>
+
+<!-- storefront photo -->
+<div style="position:absolute;right:46px;top:350px;width:270px;transform:rotate(4deg);background:#fff;padding:12px 12px 16px;border-radius:24px;box-shadow:0 26px 40px -20px rgba(62,74,60,.55)">
+<img src="assets/p12.jpg" alt="Flow storefront" style="width:100%;height:330px;object-fit:cover;border-radius:16px;display:block">
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;font-size:30px;text-align:center;margin-top:8px">see you here ♡</div>
+</div>
+
+<!-- cup photo -->
+<div style="position:absolute;left:46px;top:760px;width:250px;transform:rotate(-5deg);background:#fff;padding:12px 12px 16px;border-radius:24px;box-shadow:0 26px 40px -20px rgba(62,74,60,.55)">
+<img src="assets/p57.jpg" alt="Iced latte in a Flow cup" style="width:100%;height:280px;object-fit:cover;border-radius:16px;display:block">
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;font-size:28px;text-align:center;margin-top:8px">iced spanish latte</div>
+</div>
+
+<!-- handwritten notes -->
+<div style="font-family:Caveat,cursive;font-weight:700;color:#3E4A3C;line-height:1;position:absolute;right:60px;top:935px;font-size:52px;transform:rotate(-6deg);text-align:right">Best coffee,<br>good vibes ♡</div>
+<div style="font-family:'Noto Nastaliq Urdu',serif;font-weight:600;color:#3E4A3C;direction:rtl;position:absolute;right:70px;top:1040px;font-size:32px;transform:rotate(-4deg)">کافی کے متوالوں کے لیے ♡</div>
+
+<!-- footer chip -->
+<div style="position:absolute;left:60px;right:60px;bottom:52px;height:84px;border-radius:999px;background:#5f7a5b;color:#FAF7F2;display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box;font-size:24px;font-weight:800">
+<span>@flowcoffeepk</span><span style="font-weight:600;opacity:.9">Open daily · 8 AM – 12 AM</span>
+</div>
+<div style="position:absolute;right:66px;bottom:156px;font-size:15px;color:#9aa596;font-weight:700">Map not to scale</div>
+</div>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals(){ return {}; }
+}
+DC.mount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
